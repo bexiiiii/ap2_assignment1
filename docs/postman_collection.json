@@ -1,0 +1,176 @@
+{
+  "info": {
+    "_postman_id": "8e882241-6ce3-4b22-8bf1-5dbef5ac91c7",
+    "name": "AP2 Assignment 1 - Doctor Appointment Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "doctor_base_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "appointment_base_url",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "doctor_id",
+      "value": "doctor-1"
+    },
+    {
+      "key": "appointment_id",
+      "value": "appointment-1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Doctor Service",
+      "item": [
+        {
+          "name": "Create Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Dr. Aisha Seitkali\",\n  \"specialization\": \"Cardiology\",\n  \"email\": \"a.seitkali@clinic.kz\"\n}"
+            },
+            "url": {
+              "raw": "{{doctor_base_url}}/doctors",
+              "host": [
+                "{{doctor_base_url}}"
+              ],
+              "path": [
+                "doctors"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Doctor By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{doctor_base_url}}/doctors/{{doctor_id}}",
+              "host": [
+                "{{doctor_base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "{{doctor_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Doctors",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{doctor_base_url}}/doctors",
+              "host": [
+                "{{doctor_base_url}}"
+              ],
+              "path": [
+                "doctors"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointment Service",
+      "item": [
+        {
+          "name": "Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Initial cardiac consultation\",\n  \"description\": \"Patient referred for palpitations and shortness of breath\",\n  \"doctor_id\": \"{{doctor_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Appointment By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/{{appointment_id}}",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointment_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Appointments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Appointment Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\"\n}"
+            },
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/{{appointment_id}}/status",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointment_id}}",
+                "status"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
